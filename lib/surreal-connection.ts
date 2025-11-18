@@ -8,11 +8,11 @@ export class SurrealConnection {
 
     constructor() {
         this.connectionSettings = {
-            host: process.env.SURREALDB_HOST,
-            namespace: process.env.SURREALDB_NAMESPACE, 
-            database: process.env.SURREALDB_DATABASE,
-            username: process.env.SURREALDB_USERNAME,
-            password: process.env.SURREALDB_PASSWORD
+            host: process.env.SURREALDB_HOST || "",
+            namespace: process.env.SURREALDB_NAMESPACE || "", 
+            database: process.env.SURREALDB_DATABASE || "",
+            username: process.env.SURREALDB_USERNAME || "",
+            password: process.env.SURREALDB_PASSWORD || ""
         }
         // console.log(this.connectionSettings);
     }

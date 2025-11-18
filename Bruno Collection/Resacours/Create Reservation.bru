@@ -1,0 +1,19 @@
+meta {
+  name: Create Reservation
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:3000/api/room/{{env_room}}/reservation/
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "client": "Robert",
+    "start": "2025-11-11T10:29:00.000Z",
+    "end": "2025-11-10T10:29:00.000Z"
+  }
+}

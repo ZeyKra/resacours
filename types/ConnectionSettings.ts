@@ -1,4 +1,4 @@
-interface ConnectionSettings {
+export default interface ConnectionSettings {
     host: string
     namespace: string
     database: string
