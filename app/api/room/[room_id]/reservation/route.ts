@@ -1,49 +1,44 @@
 import { NextResponse } from "next/server";
 
-import { getRoomInfo, createReserva, createReservation, getRoomReservation } from "@/lib/database";
-import type { SurrealResponse } from "@/types/SurrealResponse";
-import { Reservation } from "@/types/Reservation";
+import { createReservation, getRoomReservation } from "@/lib/database";
 
-export async function GET(request: Request, { params }: { params: Promise<{ room_id: string }> }) {
-  const { room_id } = await params;
-  try {
-    const result: any = await getRoomReservation(room_id);
+import type { Reservation } from "@/types/Reservation";
 
-    return NextResponse.json(
-      result.reservation,
-      { status: 200 },
-    );
-  } catch (_error) {
-    return new NextResponse("Internal Server Error", {
-      status: 500,
-      headers: { "Content-Type": "text/plain; charset=utf-8" },
-    });
-  }
+export async function GET(_request: Request, { params }: { params: Promise<{ room_id: string }> }) {
+    const { room_id } = await params;
+    try {
+        const result: any = await getRoomReservation(room_id);
+
+        return NextResponse.json(result.reservation, { status: 200 });
+    } catch (_error) {
+        return new NextResponse("Internal Server Error", {
+            status: 500,
+            headers: { "Content-Type": "text/plain; charset=utf-8" },
+        });
+    }
 }
 
 export async function POST(request: Request, { params }: { params: Promise<{ room_id: string }> }) {
-  const { room_id } = await params;
-  try {
-    const body = await request.json();
+    // biome-ignore lint: todo
+    const { room_id } = await params;
+    try {
+        const body = await request.json();
 
-    console.log(body);
+        console.log(body);
 
-    const reservation: Reservation = {
-      client: body.client,
-      start: new Date(body.start),
-      end: new Date(body.end),
-    };
+        const reservation: Reservation = {
+            client: body.client,
+            start: new Date(body.start),
+            end: new Date(body.end),
+        };
 
-    const result = await createReservation(reservation);
+        const result = await createReservation(reservation);
 
-    return NextResponse.json(
-      result,
-      { status: 200 },
-    );
-  } catch (_error) {
-    return new NextResponse("Internal Server Error", {
-      status: 500,
-      headers: { "Content-Type": "text/plain; charset=utf-8" },
-    });
-  }
+        return NextResponse.json(result, { status: 200 });
+    } catch (_error) {
+        return new NextResponse("Internal Server Error", {
+            status: 500,
+            headers: { "Content-Type": "text/plain; charset=utf-8" },
+        });
+    }
 }

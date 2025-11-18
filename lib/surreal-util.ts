@@ -7,4 +7,4 @@ function convertToRecordArray(list: Array<string>): Array<StringRecordId> {
     return result;
 }
 
-export { convertToRecordArray }
+export { convertToRecordArray };

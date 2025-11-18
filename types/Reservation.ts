@@ -1,5 +1,5 @@
 export interface Reservation {
-    client: string,
-    start: Date,
-    end: Date
-} 
+    client: string;
+    start: Date;
+    end: Date;
+}

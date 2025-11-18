@@ -12,7 +12,7 @@ async function getInfo() {
         const result = await database.query("INFO root;");
         console.log("INFO result:", result);
 
-        database.close()
+        database.close();
         return result;
     } catch (err) {
         console.error("getInfo error:", err);
@@ -27,7 +27,7 @@ async function createRoom() {
         const database: Surreal = await connection.getSurrealInstance();
         const result = await database.query("CREATE room;");
 
-        database.close()
+        database.close();
         return result;
     } catch (err) {
         console.error("createRoom error:", err);
@@ -42,12 +42,12 @@ async function getRoomInfo(room_id: string): Promise<SurrealResponse<any>> {
         const database: Surreal = await connection.getSurrealInstance();
 
         const stringRecord: StringRecordId = new StringRecordId(`room:${room_id}`);
-        const response: SurrealResponse<any> = await database.query("SELECT * FROM $record;", {record: stringRecord});
+        const response: SurrealResponse<any> = await database.query("SELECT * FROM $record;", { record: stringRecord });
 
-        database.close()
+        database.close();
         return response[0][0];
     } catch (err) {
-        console.error("Erreur: impossible de recuperer les données", err)
+        console.error("Erreur: impossible de recuperer les données", err);
         throw err;
     }
 }
@@ -59,12 +59,12 @@ async function getRoomReservation(room_id: string): Promise<SurrealResponse<any>
         const database: Surreal = await connection.getSurrealInstance();
 
         const stringRecord: StringRecordId = new StringRecordId(`room:${room_id}`);
-        const response: SurrealResponse<any> = await database.query("SELECT reservation FROM $record;", {record: stringRecord});
+        const response: SurrealResponse<any> = await database.query("SELECT reservation FROM $record;", { record: stringRecord });
 
-        database.close()
+        database.close();
         return response[0][0];
     } catch (err) {
-        console.error("Erreur: impossible de recuperer les données", err)
+        console.error("Erreur: impossible de recuperer les données", err);
         throw err;
     }
 }
@@ -75,11 +75,11 @@ async function createReservation(reservation: Reservation): Promise<SurrealRespo
     try {
         const database: Surreal = await connection.getSurrealInstance();
 
-        const response: SurrealResponse<any> = await database.query("CREATE ONLY reservation CONTENT $content;", {content: reservation});
+        const response: SurrealResponse<any> = await database.query("CREATE ONLY reservation CONTENT $content;", { content: reservation });
 
         return response[0];
     } catch (err) {
-        console.error("Erreur: Impossible de créer la reservation", err)
+        console.error("Erreur: Impossible de créer la reservation", err);
         throw err;
     }
 }
@@ -90,12 +90,12 @@ async function addReservation(room_id: string, reservation_id: string) {
     try {
         const database: Surreal = await connection.getSurrealInstance();
 
-        const response: SurrealResponse<any> = await database.query("CREATE ONLY reservation CONTENT $content;", {content: reservation});
+        const response: SurrealResponse<any> = await database.query("CREATE ONLY reservation CONTENT $content;", { content: reservation });
 
         return response[0];
     } catch (err) {
-        console.error("Erreur: Impossible de créer la reservation", err)
+        console.error("Erreur: Impossible de créer la reservation", err);
         throw err;
     }
 }
-export { getInfo, createRoom, getRoomInfo, createReservation, getRoomReservation }
+export { getInfo, createRoom, getRoomInfo, createReservation, getRoomReservation };
