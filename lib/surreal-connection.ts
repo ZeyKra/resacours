@@ -4,7 +4,7 @@ import type ConnectionSettings from "@/types/ConnectionSettings";
 
 export class SurrealConnection {
     
-    connectionSettings: ConnectionSettings; 
+    connectionSettings: ConnectionSettings;
 
     constructor() {
         this.connectionSettings = {
@@ -14,6 +14,7 @@ export class SurrealConnection {
             username: process.env.SURREALDB_USERNAME,
             password: process.env.SURREALDB_PASSWORD
         }
+        // console.log(this.connectionSettings);
     }
 
     public async getSurrealInstance() : Promise<Surreal> {
@@ -32,5 +33,4 @@ export class SurrealConnection {
         return db
     }
 
-        
 }
