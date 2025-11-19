@@ -43,7 +43,7 @@ async function getRoomInfo(room_id: string): Promise<SurrealResponse<any>> {
         const database: Surreal = await connection.getSurrealInstance();
 
         const stringRecord: StringRecordId = new StringRecordId(`room:${room_id}`);
-        const response: SurrealResponse<any> = await database.query("SELECT * FROM $record;", { record: stringRecord });
+        const response: SurrealResponse<any> = await database.query("SELECT * FROM $record FETCH reservation;", { record: stringRecord });
 
         database.close();
         return response[0][0];
@@ -107,12 +107,15 @@ async function addReservation(room_id: string, reservation_id: string) {
     try {
         const database: Surreal = await connection.getSurrealInstance();
 
-        const response: SurrealResponse<any> = await database.query("CREATE ONLY reservation CONTENT $content;", { content: reservation });
+        const roomStringRecordId: StringRecordId = new StringRecordId(`room:${room_id}`);
+        const reservationStringRecordId: StringRecordId = new StringRecordId(reservation_id);
 
+        const response: SurrealResponse<any> = await database.query("UPDATE $room_id SET reservation = array::add(reservation, $reservation_id)", { reservation_id: reservationStringRecordId, room_id: roomStringRecordId });
         return response[0];
     } catch (err) {
         console.error("Erreur: Impossible de créer la reservation", err);
         throw err;
     }
 }
-export { getInfo, createRoom, getRoomInfo, createReservation, getRoomReservation, getRoomList };
+
+export { getInfo, createRoom, getRoomInfo, createReservation, getRoomReservation, getRoomList, addReservation };

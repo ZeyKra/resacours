@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 
-
 import { createRoom, getRoomList } from "@/lib/database";
-import type { Room } from "@/types/Room"
+import type { Room } from "@/types/Room";
 import type { SurrealResponse } from "@/types/SurrealResponse";
 
 export async function POST(request: Request) {
@@ -13,15 +12,13 @@ export async function POST(request: Request) {
         const newRoom: Room = {
             capacity: body.capacity,
             name: body.name,
-            reservation: body.reservation
-        }
+            reservation: body.reservation,
+        };
 
         const result: SurrealResponse<any> = await createRoom(newRoom);
         // const parsedRes: StringRecordId = new StringRecordId(result[0][0].id);
 
-        return NextResponse.json(result[0][0],
-            { status: 200 },
-        );
+        return NextResponse.json(result[0][0], { status: 200 });
     } catch (_error) {
         return new NextResponse("Internal Server Error", {
             status: 500,
@@ -35,9 +32,7 @@ export async function GET() {
     try {
         const result: SurrealResponse<any> = await getRoomList();
 
-        return NextResponse.json(result[0],
-            { status: 200 },
-        );
+        return NextResponse.json(result[0], { status: 200 });
     } catch (_error) {
         return new NextResponse("Internal Server Error", {
             status: 500,

@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { getRoomInfo } from "@/lib/database";
 import type { SurrealResponse } from "@/types/SurrealResponse";
 
-export async function GET(request: Request, { params }: { params: Promise<{ room_id: string }> }) {
+export async function GET(_request: Request, { params }: { params: Promise<{ room_id: string }> }) {
     const { room_id } = await params;
     try {
         const result: SurrealResponse<any> = await getRoomInfo(room_id);

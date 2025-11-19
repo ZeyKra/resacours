@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { createReservation, getRoomReservation } from "@/lib/database";
+import { addReservation, createReservation, getRoomInfo, getRoomReservation } from "@/lib/database";
 
 import type { Reservation } from "@/types/Reservation";
 
@@ -19,7 +19,6 @@ export async function GET(_request: Request, { params }: { params: Promise<{ roo
 }
 
 export async function POST(request: Request, { params }: { params: Promise<{ room_id: string }> }) {
-    // biome-ignore lint: todo
     const { room_id } = await params;
     try {
         const body = await request.json();
@@ -32,7 +31,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ roo
             end: new Date(body.end),
         };
 
-        const result = await createReservation(reservation);
+        const reservationCreationResult: any = await createReservation(reservation);
+        const _addReservationResult = await addReservation(room_id, reservationCreationResult.id);
+        const result = await getRoomInfo(room_id);
 
         return NextResponse.json(result, { status: 200 });
     } catch (_error) {
