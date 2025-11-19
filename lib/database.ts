@@ -118,4 +118,23 @@ async function addReservation(room_id: string, reservation_id: string) {
     }
 }
 
-export { getInfo, createRoom, getRoomInfo, createReservation, getRoomReservation, getRoomList, addReservation };
+async function removeReservation(room_id: string, reservation_id: string) {
+    const connection: SurrealConnection = new SurrealConnection();
+
+    try {
+        const database: Surreal = await connection.getSurrealInstance();
+
+        const roomStringRecordId: StringRecordId = new StringRecordId(`room:${room_id}`);
+        const reservationStringRecordId: StringRecordId = new StringRecordId(reservation_id);
+
+        const response: SurrealResponse<any> = await database.query("UPDATE $room_id SET reservation -= $reservation_id", { reservation_id: reservationStringRecordId, room_id: roomStringRecordId });
+        const _deleteResponse: SurrealResponse<any> = await database.query(`DELETE ${reservation_id}`);
+
+        return response;
+    } catch (err) {
+        console.error("Erreur: Impossible de créer la reservation", err);
+        throw err;
+    }
+}
+
+export { getInfo, createRoom, getRoomInfo, createReservation, getRoomReservation, getRoomList, addReservation, removeReservation};

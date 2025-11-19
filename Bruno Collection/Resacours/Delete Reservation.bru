@@ -1,0 +1,17 @@
+meta {
+  name: Delete Reservation
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{api_url}}/room/{{env_room}}/reservation/
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "reservation": "reservation:w0gacsbegnnwgah681sj"
+  }
+}
