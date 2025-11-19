@@ -60,7 +60,7 @@ async function getRoomReservation(room_id: string): Promise<SurrealResponse<any>
         const database: Surreal = await connection.getSurrealInstance();
 
         const stringRecord: StringRecordId = new StringRecordId(`room:${room_id}`);
-        const response: SurrealResponse<any> = await database.query("SELECT reservation FROM $record;", { record: stringRecord });
+        const response: SurrealResponse<any> = await database.query("SELECT reservation FROM $record FETCH reservation;", { record: stringRecord });
 
         database.close();
         return response[0][0];

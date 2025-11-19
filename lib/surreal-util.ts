@@ -7,4 +7,9 @@ function convertToRecordArray(list: Array<string>): Array<StringRecordId> {
     return result;
 }
 
-export { convertToRecordArray };
+function convertRecordToId(record: string) {
+    return record.split(":")[1];
+}
+
+
+export { convertToRecordArray, convertRecordToId };
