@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: http://localhost:3000/api/room/{{env_room}}/reservation/
+  url: {{api_url}}/room/{{env_room}}/reservation/
   body: json
   auth: inherit
 }

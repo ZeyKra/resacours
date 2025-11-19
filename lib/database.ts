@@ -3,6 +3,7 @@ import { StringRecordId, type Surreal } from "surrealdb";
 import type { SurrealResponse } from "@/types/SurrealResponse";
 import { SurrealConnection } from "./surreal-connection";
 import { Reservation } from "@/types/Reservation";
+import { Room } from "@/types/Room";
 
 async function getInfo() {
     const connection: SurrealConnection = new SurrealConnection();
@@ -20,12 +21,12 @@ async function getInfo() {
     }
 }
 
-async function createRoom() {
+async function createRoom(newRoom: Room) {
     const connection: SurrealConnection = new SurrealConnection();
 
     try {
         const database: Surreal = await connection.getSurrealInstance();
-        const result = await database.query("CREATE room;");
+        const result = await database.query("CREATE room CONTENT $room_content", {room_content: newRoom});
 
         database.close();
         return result;
@@ -69,6 +70,22 @@ async function getRoomReservation(room_id: string): Promise<SurrealResponse<any>
     }
 }
 
+async function getRoomList(): Promise<SurrealResponse<any>> {
+    const connection: SurrealConnection = new SurrealConnection();
+
+    try {
+        const database: Surreal = await connection.getSurrealInstance();
+
+        const response: SurrealResponse<any> = await database.query("SELECT * FROM room FETCH reservation;");
+
+        database.close();
+        return response;
+    } catch (err) {
+        console.error("Erreur: impossible de recuperer les données", err);
+        throw err;
+    }
+}
+
 async function createReservation(reservation: Reservation): Promise<SurrealResponse<any>> {
     const connection: SurrealConnection = new SurrealConnection();
 
@@ -98,4 +115,4 @@ async function addReservation(room_id: string, reservation_id: string) {
         throw err;
     }
 }
-export { getInfo, createRoom, getRoomInfo, createReservation, getRoomReservation };
+export { getInfo, createRoom, getRoomInfo, createReservation, getRoomReservation, getRoomList };

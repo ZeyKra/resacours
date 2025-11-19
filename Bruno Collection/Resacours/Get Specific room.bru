@@ -1,11 +1,11 @@
 meta {
-  name: Get room
+  name: Get Specific room
   type: http
-  seq: 2
+  seq: 1
 }
 
 get {
-  url: http://localhost:3000/api/room/{{env_room}}/
+  url: {{api_url}}/room/{{env_room}}/
   body: none
   auth: inherit
 }
